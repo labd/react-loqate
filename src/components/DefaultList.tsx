@@ -1,8 +1,16 @@
 import clsx from 'clsx';
-import React, { forwardRef, type OlHTMLAttributes, type Ref } from 'react';
+import React, {
+  type ForwardRefExoticComponent,
+  forwardRef,
+  type OlHTMLAttributes,
+  type Ref,
+  type RefAttributes,
+} from 'react';
 import './DefaultList.css';
 
-const DefaultList = forwardRef(
+const DefaultList: ForwardRefExoticComponent<
+  OlHTMLAttributes<HTMLUListElement> & RefAttributes<HTMLUListElement>
+> = forwardRef(
   (
     props: OlHTMLAttributes<HTMLUListElement>,
     ref: Ref<HTMLUListElement>

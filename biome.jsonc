@@ -16,13 +16,22 @@
     "lineWidth": 80
   },
   "assist": { "actions": { "source": { "organizeImports": "on" } } },
-  // ESLint additionally runs the Storybook plugin rules (eslint.config.js)
   "linter": {
     "enabled": true,
     "rules": {
       "preset": "recommended"
     }
   },
+  "overrides": [
+    {
+      // Tests deliberately define inline components to reproduce how
+      // consumers pass custom components (e.g. focus preservation)
+      "includes": ["**/*.test.tsx"],
+      "linter": {
+        "rules": { "correctness": { "noComponentHookFactories": "off" } }
+      }
+    }
+  ],
   "javascript": {
     "jsxRuntime": "reactClassic",
     "formatter": {
