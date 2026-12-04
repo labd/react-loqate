@@ -14,11 +14,11 @@ class ErrorBoundary extends Component<Props, State> {
     this.state = { hasError: false };
   }
 
-  componentDidCatch() {
+  componentDidCatch(): void {
     this.setState({ hasError: true });
   }
 
-  render() {
+  render(): React.ReactNode {
     if (this.state.hasError) {
       return <h1 data-testid="error-notification">Something went wrong.</h1>;
     }

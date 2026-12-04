@@ -1,8 +1,16 @@
 import clsx from 'clsx';
-import React, { forwardRef, type InputHTMLAttributes, type Ref } from 'react';
+import React, {
+  type ForwardRefExoticComponent,
+  forwardRef,
+  type InputHTMLAttributes,
+  type Ref,
+  type RefAttributes,
+} from 'react';
 import './DefaultInput.css';
 
-const DefaultInput = forwardRef(
+const DefaultInput: ForwardRefExoticComponent<
+  InputHTMLAttributes<HTMLInputElement> & RefAttributes<HTMLInputElement>
+> = forwardRef(
   (
     props: InputHTMLAttributes<HTMLInputElement>,
     ref: Ref<HTMLInputElement>

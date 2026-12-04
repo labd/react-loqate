@@ -1,4 +1,9 @@
-export const suggestions = {
+import type { Item } from '../../index';
+
+// Fixtures include types (e.g. 'Locality') outside the Item['Type'] union
+export const suggestions: {
+  Items: (Omit<Item, 'Type'> & { Type: string })[];
+} = {
   Items: [
     {
       Id: 'GB|RM|A|21415581',

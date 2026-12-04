@@ -14,7 +14,7 @@ interface ClickAwayListenerProps {
 export default function ClickAwayListener({
   children,
   onClickAway,
-}: ClickAwayListenerProps) {
+}: ClickAwayListenerProps): ReactElement {
   const nodeRef = useRef<HTMLElement>(null);
 
   useEffect(() => {

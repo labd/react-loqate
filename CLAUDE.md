@@ -18,7 +18,8 @@ This is `react-loqate`, a React component library for Loqate address search API 
 
 - `pnpm test` - Run tests with Vitest in watch mode
 - `pnpm test:ci` - Run tests once for CI
-- `pnpm lint` - Run ESLint (Storybook rules) and Biome (lint, formatting and import sorting) checks - `pnpm format` - Format code and sort imports with Biome
+- `pnpm lint` - Run Biome (lint, formatting and import sorting) checks
+- `pnpm format` - Format code and sort imports with Biome
 - `tsc` - Run TypeScript compiler for type checking
 
 ### Publishing
@@ -54,7 +55,7 @@ The component integrates with two Loqate API endpoints:
 - **Core**: React 18+, MUI Base (for Portal/ClickAwayListener), clsx for class management
 - **Build**: tsdown for bundling, TypeScript for types
 - **Testing**: Vitest with jsdom, React Testing Library
-- **Development**: Storybook for component development, ESLint + Biome for code quality
+- **Development**: Storybook for component development, Biome for code quality
 
 ## Testing
 
@@ -67,8 +68,7 @@ Coverage is configured to include all TypeScript files in the `src/` directory.
 
 ## Configuration Notes
 
-- **TypeScript**: Strict mode enabled with comprehensive type checking
-- **ESLint**: Only runs the Storybook plugin rules (`eslint.config.js`)
+- **TypeScript**: TypeScript 7, strict mode with `isolatedDeclarations` (exports need explicit types; tsdown emits declarations with oxc)
 - **Biome**: Linter, formatter and import sorting (`biome.jsonc`), configured for 80-character lines, semicolons, single quotes
 - **Husky**: Pre-commit hook runs `pnpm check`
 - **Package Manager**: Uses pnpm with lockfile

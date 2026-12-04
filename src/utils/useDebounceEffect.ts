@@ -4,7 +4,7 @@ function useDebounceEffect(
   effect: () => void,
   delay: number | undefined,
   deps: string[]
-) {
+): void {
   // biome-ignore lint/correctness/useExhaustiveDependencies: the caller provides the dependencies
   const callback = useCallback(effect, deps);
 

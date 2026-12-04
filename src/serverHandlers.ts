@@ -1,4 +1,4 @@
-import { HttpResponse, http } from 'msw';
+import { type HttpHandler, HttpResponse, http } from 'msw';
 
 import {
   LOQATE_BASE_URL,
@@ -8,7 +8,7 @@ import {
 import { selection } from './testing/fixtures/selection';
 import { suggestions } from './testing/fixtures/suggestions';
 
-export const handlers = [
+export const handlers: HttpHandler[] = [
   http.get(`${LOQATE_BASE_URL}/${LOQATE_FIND_URL}`, async ({ request }) => {
     const url = new URL(request.url);
     const apiKey = url.searchParams.get('Key');
@@ -49,7 +49,7 @@ export const handlers = [
   }),
 ];
 
-export const errorHandler = http.get(
+export const errorHandler: HttpHandler = http.get(
   `${LOQATE_BASE_URL}/${LOQATE_FIND_URL}`,
   async () => {
     return HttpResponse.json({
@@ -66,7 +66,7 @@ export const errorHandler = http.get(
   }
 );
 
-export const biasHandler = http.get(
+export const biasHandler: HttpHandler = http.get(
   `${LOQATE_BASE_URL}/${LOQATE_FIND_URL}`,
   ({ request }) => {
     const url = new URL(request.url);
