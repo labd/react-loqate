@@ -1,5 +1,11 @@
 # Change log
 
+## 3.2.1
+
+### Patch Changes
+
+- [#72](https://github.com/labd/react-loqate/pull/72) [`5858298`](https://github.com/labd/react-loqate/commit/585829898bcf34684178288b0717970e546a0e74) Thanks [@mvantellingen](https://github.com/mvantellingen)! - Update build tooling: build with TypeScript 7 and generate type declarations with `isolatedDeclarations`, drop ESLint in favour of Biome, and harden the release workflow by no longer persisting checkout credentials. No changes to the public API or runtime behaviour.
+
 ## 3.2.0
 
 ### Minor Changes
